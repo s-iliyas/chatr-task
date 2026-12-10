@@ -1,0 +1,1090 @@
+{
+  "info": {
+    "_postman_id": "f5602aae-54a5-479b-ad37-bafd59ddc1e5",
+    "name": "chatr-be",
+    "description": "",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29991765"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"access_token\", data.access);",
+                  "pm.collectionVariables.set(\"refresh_token\", data.refresh);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"rahul\",\n  \"email\": \"rahul.com\",\n  \"password\": \"Test@12345\",\n  \"first_name\": \"Rahul\",\n  \"last_name\": \"Sharma\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register",
+                ""
+              ]
+            },
+            "description": "Sends a POST request to {{base_url}}/api/auth/register with a JSON body containing username, email, password, first_name and last_name. Auth is set to none. After the response, a script stores the \"access\" and \"refresh\" values as the access_token and refresh_token collection variables."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"rahul\",\n  \"email\": \"rahul@example.com\",\n  \"password\": \"Test@12345\",\n  \"first_name\": \"Rahul\",\n  \"last_name\": \"Sharma\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"user\": {\n        \"id\": 3,\n        \"username\": \"rahul\",\n        \"email\": \"rahul@example.com\",\n        \"first_name\": \"Rahul\",\n        \"last_name\": \"Sharma\"\n    },\n    \"access\": \"{{json_web_token_19t3}}\",\n    \"refresh\": \"{{json_web_token_0qr3}}\"\n}"
+            },
+            {
+              "name": "Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"rahul\",\n  \"email\": \"rahul.com\",\n  \"password\": \"Test@12345\",\n  \"first_name\": \"Rahul\",\n  \"last_name\": \"Sharma\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"username\": [\n        \"A user with that username already exists.\"\n    ],\n    \"email\": [\n        \"Enter a valid email address.\"\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"access_token\", data.access);",
+                  "pm.collectionVariables.set(\"refresh_token\", data.refresh);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"rahul\",\n  \"password\": \"Test@12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login",
+                ""
+              ]
+            },
+            "description": "Sends a POST request to {{base_url}}/api/auth/login with a JSON body containing username and password. Auth is set to none. After the response, a script stores the \"access\" and \"refresh\" values as the access_token and refresh_token collection variables."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"rahul\",\n  \"password\": \"Test@12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"refresh\": \"{{json_web_token_0bxz}}\",\n    \"access\": \"{{json_web_token_0it3}}\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"access_token\", data.access);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/token/refresh/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "token",
+                "refresh",
+                ""
+              ]
+            },
+            "description": "Sends a POST request to {{base_url}}/api/auth/token/refresh with a JSON body containing the refresh value from {{refresh_token}}. Auth is set to none. After the response, a script stores the \"access\" value as the access_token collection variable."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/token/refresh/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "token",
+                    "refresh",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"access\": \"{{json_web_token_10hz}}\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is JSON\", function () {",
+                  "  pm.expect(function () { pm.response.json(); }).to.not.throw();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me",
+                ""
+              ]
+            },
+            "description": "Sends a GET request to {{base_url}}/api/auth/me. No request body or headers are set; it uses the collection's bearer token auth ({{access_token}})."
+          },
+          "response": [
+            {
+              "name": "Me",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/me/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"id\": 3,\n    \"username\": \"rahul\",\n    \"email\": \"rahul@example.com\",\n    \"first_name\": \"Rahul\",\n    \"last_name\": \"Sharma\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Routes",
+      "item": [
+        {
+          "name": "List Routes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is JSON\", function () {",
+                  "  pm.expect(function () { pm.response.json(); }).to.not.throw();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/routes?search=metr",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "routes"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "metr"
+                }
+              ]
+            },
+            "description": "Sends a GET request to {{base_url}}/api/routes with an empty \"search\" query parameter. No request body or headers are set."
+          },
+          "response": [
+            {
+              "name": "List Routes",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/routes?search=metr",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "routes"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "metr"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"count\": 4,\n    \"next\": null,\n    \"previous\": null,\n    \"results\": [\n        {\n            \"id\": 358,\n            \"source_route_id\": 4247,\n            \"name\": \"CENTRAL SECRETARIAT METRO STATION - CENTRAL SECRETARIAT METRO STATION -CIRCULAR-SERVICE\",\n            \"agency\": \"DTC\",\n            \"is_ac\": false,\n            \"num_of_stops\": 9\n        },\n        {\n            \"id\": 357,\n            \"source_route_id\": 4247,\n            \"name\": \"CENTRAL SECRETARIAT METRO STATION - CENTRAL SECRETARIAT METRO STATION -CIRCULAR-SERVICE\",\n            \"agency\": \"DTC\",\n            \"is_ac\": true,\n            \"num_of_stops\": 9\n        },\n        {\n            \"id\": 402,\n            \"source_route_id\": 3376,\n            \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n            \"agency\": \"DTC\",\n            \"is_ac\": false,\n            \"num_of_stops\": 25\n        },\n        {\n            \"id\": 401,\n            \"source_route_id\": 3376,\n            \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n            \"agency\": \"DTC\",\n            \"is_ac\": true,\n            \"num_of_stops\": 25\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Route Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is JSON\", function () {",
+                  "  pm.expect(function () { pm.response.json(); }).to.not.throw();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/routes/{{route_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "routes",
+                "{{route_id}}"
+              ]
+            },
+            "description": "Sends a GET request to {{base_url}}/api/routes/{{route_id}}, where route_id is a collection variable. No request body or headers are set."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/routes/{{route_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "routes",
+                    "{{route_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"id\": 401,\n    \"source_route_id\": 3376,\n    \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n    \"agency\": \"DTC\",\n    \"is_ac\": true,\n    \"num_of_stops\": 25,\n    \"stops\": [\n        {\n            \"id\": 5418,\n            \"code\": \"VASANT_VIHAR_METRO_STATION\",\n            \"name\": \"Vasant Vihar Metro Station\",\n            \"latitude\": 28.558062,\n            \"longitude\": 77.161134,\n            \"sequence\": 0\n        },\n        {\n            \"id\": 5420,\n            \"code\": \"CPWD_COLONY_VASANT_VIHAR\",\n            \"name\": \"Cpwd Colony Vasant Vihar\",\n            \"latitude\": 28.554792,\n            \"longitude\": 77.164694,\n            \"sequence\": 1\n        },\n        {\n            \"id\": 5422,\n            \"code\": \"NELSON_MANDELA_MARG_NELSON_MANDELA_MARG_XING\",\n            \"name\": \"Nelson Mandela Marg / Nelson Mandela Marg Xing\",\n            \"latitude\": 28.552103,\n            \"longitude\": 77.165498,\n            \"sequence\": 2\n        },\n        {\n            \"id\": 5424,\n            \"code\": \"POWER_HOUSE\",\n            \"name\": \"Power House\",\n            \"latitude\": 28.54682882630816,\n            \"longitude\": 77.16153214517811,\n            \"sequence\": 3\n        },\n        {\n            \"id\": 5426,\n            \"code\": \"SHOPING_COMPLEX_NELSON_MANDELA_MARG_AMBIENCE_MALL\",\n            \"name\": \"Shoping Complex (Nelson Mandela Marg) / Ambience Mall\",\n            \"latitude\": 28.54223748203611,\n            \"longitude\": 77.15809822082521,\n            \"sequence\": 4\n        },\n        {\n            \"id\": 5428,\n            \"code\": \"VASANT_KUNJ_POLICE_STATION\",\n            \"name\": \"Vasant Kunj Police Station\",\n            \"latitude\": 28.535426,\n            \"longitude\": 77.153088,\n            \"sequence\": 5\n        },\n        {\n            \"id\": 5430,\n            \"code\": \"INSTITUTIONAL_AREA_VASANT_KUNJ\",\n            \"name\": \"Institutional Area Vasant Kunj\",\n            \"latitude\": 28.54152192335712,\n            \"longitude\": 77.14751819520549,\n            \"sequence\": 6\n        },\n        {\n            \"id\": 5432,\n            \"code\": \"TERI_SCHOOL_OF_ADVANCED_STUDIES\",\n            \"name\": \"Teri School Of Advanced Studies\",\n            \"latitude\": 28.54486066687656,\n            \"longitude\": 77.14747135277922,\n            \"sequence\": 7\n        },\n        {\n            \"id\": 5434,\n            \"code\": \"INSTITUTIONAL_AREA_VASANT_KUNJ\",\n            \"name\": \"Institutional Area Vasant Kunj\",\n            \"latitude\": 28.541632,\n            \"longitude\": 77.147911,\n            \"sequence\": 8\n        },\n        {\n            \"id\": 5436,\n            \"code\": \"VASANT_KUNJ_C8_OLD_POLICE_STATION_C_8_VASANT_KUNJ\",\n            \"name\": \"Vasant Kunj C8 / Old Police Station C-8 Vasant Kunj\",\n            \"latitude\": 28.53902094618975,\n            \"longitude\": 77.13954835379917,\n            \"sequence\": 9\n        },\n        {\n            \"id\": 5438,\n            \"code\": \"ISIC_HOSPITAL\",\n            \"name\": \"Isic Hospital\",\n            \"latitude\": 28.534058,\n            \"longitude\": 77.142574,\n            \"sequence\": 10\n        },\n        {\n            \"id\": 5440,\n            \"code\": \"KATHURIA_PUBLIC_SCHOOL_VASANT_KUNJ_D7\",\n            \"name\": \"Kathuria Public School/Vasant Kunj D7\",\n            \"latitude\": 28.53096867872929,\n            \"longitude\": 77.14652002102206,\n            \"sequence\": 11\n        },\n        {\n            \"id\": 5442,\n            \"code\": \"NELSON_MANDELA_MARG_T_POINT\",\n            \"name\": \"Nelson Mandela Marg T Point\",\n            \"latitude\": 28.530861,\n            \"longitude\": 77.14946,\n            \"sequence\": 12\n        },\n        {\n            \"id\": 5444,\n            \"code\": \"SEC_B11_VASANT_KUNJ\",\n            \"name\": \"Sec B11 Vasant Kunj\",\n            \"latitude\": 28.533043,\n            \"longitude\": 77.152021,\n            \"sequence\": 13\n        },\n        {\n            \"id\": 5446,\n            \"code\": \"MANAV_SATHALI_SCHOOL\",\n            \"name\": \"Manav Sathali School\",\n            \"latitude\": 28.53053732280494,\n            \"longitude\": 77.15418861256076,\n            \"sequence\": 14\n        },\n        {\n            \"id\": 5448,\n            \"code\": \"GD_GOYANKA_PUBLIC_SCHOOL\",\n            \"name\": \"Gd Goyanka Public School\",\n            \"latitude\": 28.528167,\n            \"longitude\": 77.156077,\n            \"sequence\": 15\n        },\n        {\n            \"id\": 5450,\n            \"code\": \"VASANT_KUNJ_SEC_B_8_9\",\n            \"name\": \"Vasant Kunj Sec B 8/9\",\n            \"latitude\": 28.528843,\n            \"longitude\": 77.157513,\n            \"sequence\": 16\n        },\n        {\n            \"id\": 5452,\n            \"code\": \"MOTHER_DAIRY_KISHAN_GARH\",\n            \"name\": \"Mother Dairy Kishan Garh\",\n            \"latitude\": 28.526717,\n            \"longitude\": 77.161973,\n            \"sequence\": 17\n        },\n        {\n            \"id\": 5454,\n            \"code\": \"B3_VASANT_KUNJ_CENTRAL_SCHOOL\",\n            \"name\": \"B3 Vasant Kunj Central School\",\n            \"latitude\": 28.524542,\n            \"longitude\": 77.165734,\n            \"sequence\": 18\n        },\n        {\n            \"id\": 5456,\n            \"code\": \"KISHAN_GARH\",\n            \"name\": \"Kishan Garh\",\n            \"latitude\": 28.5224,\n            \"longitude\": 77.168251,\n            \"sequence\": 19\n        },\n        {\n            \"id\": 5458,\n            \"code\": \"VASANT_KUNJ_SECD_34\",\n            \"name\": \"Vasant Kunj Secd/34\",\n            \"latitude\": 28.5169,\n            \"longitude\": 77.16152,\n            \"sequence\": 20\n        },\n        {\n            \"id\": 5460,\n            \"code\": \"KISHAN_GARH\",\n            \"name\": \"Kishan Garh\",\n            \"latitude\": 28.51460214717776,\n            \"longitude\": 77.16424653623999,\n            \"sequence\": 21\n        },\n        {\n            \"id\": 5462,\n            \"code\": \"VASANT_KUNJ_SEC_A_LBS\",\n            \"name\": \"Vasant Kunj Sec-A / Lbs\",\n            \"latitude\": 28.51165035955252,\n            \"longitude\": 77.16678455471994,\n            \"sequence\": 22\n        },\n        {\n            \"id\": 5464,\n            \"code\": \"VASANT_KUNJ_SEC_A_PKT_B_C\",\n            \"name\": \"Vasant Kunj Sec A Pkt B/C\",\n            \"latitude\": 28.510465,\n            \"longitude\": 77.170272,\n            \"sequence\": 23\n        },\n        {\n            \"id\": 5466,\n            \"code\": \"CHHATARPUR_METRO_STATION\",\n            \"name\": \"Chhatarpur Metro Station\",\n            \"latitude\": 28.508091,\n            \"longitude\": 77.175853,\n            \"sequence\": 24\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Fare Lookup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is JSON\", function () {",
+                  "  pm.expect(function () { pm.response.json(); }).to.not.throw();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/fares?route={{route_id}}&boarding_stop={{boarding_stop_id}}&destination_stop={{destination_stop_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "fares"
+              ],
+              "query": [
+                {
+                  "key": "route",
+                  "value": "{{route_id}}"
+                },
+                {
+                  "key": "boarding_stop",
+                  "value": "{{boarding_stop_id}}"
+                },
+                {
+                  "key": "destination_stop",
+                  "value": "{{destination_stop_id}}"
+                }
+              ]
+            },
+            "description": "Sends a GET request to {{base_url}}/api/fares with the query parameters route ({{route_id}}), boarding_stop ({{boarding_stop_id}}) and destination_stop ({{destination_stop_id}}). No request body or headers are set."
+          },
+          "response": [
+            {
+              "name": "Fare Lookup",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/fares?route={{route_id}}&boarding_stop={{boarding_stop_id}}&destination_stop={{destination_stop_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "fares"
+                  ],
+                  "query": [
+                    {
+                      "key": "route",
+                      "value": "{{route_id}}"
+                    },
+                    {
+                      "key": "boarding_stop",
+                      "value": "{{boarding_stop_id}}"
+                    },
+                    {
+                      "key": "destination_stop",
+                      "value": "{{destination_stop_id}}"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"route\": 401,\n    \"boarding_stop\": {\n        \"id\": 5418,\n        \"code\": \"VASANT_VIHAR_METRO_STATION\",\n        \"name\": \"Vasant Vihar Metro Station\",\n        \"latitude\": 28.558062,\n        \"longitude\": 77.161134,\n        \"sequence\": 0\n    },\n    \"destination_stop\": {\n        \"id\": 5454,\n        \"code\": \"B3_VASANT_KUNJ_CENTRAL_SCHOOL\",\n        \"name\": \"B3 Vasant Kunj Central School\",\n        \"latitude\": 28.524542,\n        \"longitude\": 77.165734,\n        \"sequence\": 18\n    },\n    \"amount_paise\": 2000\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"booking_reference\", data.reference);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"route\": \"{{route_id}}\",\n  \"boarding_stop\": \"{{boarding_stop_id}}\",\n  \"destination_stop\": \"{{destination_stop_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/bookings/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                ""
+              ]
+            },
+            "description": "Sends a POST request to {{base_url}}/api/bookings with a JSON body containing route, boarding_stop and destination_stop, taken from the route_id, boarding_stop_id and destination_stop_id variables. After the response, a script stores the \"reference\" value as the booking_reference collection variable."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"route\": \"{{route_id}}\",\n  \"boarding_stop\": \"{{boarding_stop_id}}\",\n  \"destination_stop\": \"{{destination_stop_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"reference\": \"34a5cfda-947b-42d9-94ca-c5f110c7b0f0\",\n    \"route\": {\n        \"id\": 401,\n        \"source_route_id\": 3376,\n        \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n        \"agency\": \"DTC\",\n        \"is_ac\": true,\n        \"num_of_stops\": 25\n    },\n    \"boarding_stop\": {\n        \"id\": 5418,\n        \"code\": \"VASANT_VIHAR_METRO_STATION\",\n        \"name\": \"Vasant Vihar Metro Station\",\n        \"latitude\": 28.558062,\n        \"longitude\": 77.161134,\n        \"sequence\": 0\n    },\n    \"destination_stop\": {\n        \"id\": 5454,\n        \"code\": \"B3_VASANT_KUNJ_CENTRAL_SCHOOL\",\n        \"name\": \"B3 Vasant Kunj Central School\",\n        \"latitude\": 28.524542,\n        \"longitude\": 77.165734,\n        \"sequence\": 18\n    },\n    \"fare_paise\": 2000,\n    \"status\": \"PENDING\",\n    \"created_at\": \"2026-12-10T04:03:36.347786Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Bookings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is JSON\", function () {",
+                  "  pm.expect(function () { pm.response.json(); }).to.not.throw();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings"
+              ]
+            },
+            "description": "Sends a GET request to {{base_url}}/api/bookings. No request body or headers are set; it uses the collection's bearer token auth ({{access_token}})."
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "[\n    {\n        \"reference\": \"34a5cfda-947b-42d9-94ca-c5f110c7b0f0\",\n        \"route\": {\n            \"id\": 401,\n            \"source_route_id\": 3376,\n            \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n            \"agency\": \"DTC\",\n            \"is_ac\": true,\n            \"num_of_stops\": 25\n        },\n        \"boarding_stop\": {\n            \"id\": 5418,\n            \"code\": \"VASANT_VIHAR_METRO_STATION\",\n            \"name\": \"Vasant Vihar Metro Station\",\n            \"latitude\": 28.558062,\n            \"longitude\": 77.161134,\n            \"sequence\": 0\n        },\n        \"destination_stop\": {\n            \"id\": 5454,\n            \"code\": \"B3_VASANT_KUNJ_CENTRAL_SCHOOL\",\n            \"name\": \"B3 Vasant Kunj Central School\",\n            \"latitude\": 28.524542,\n            \"longitude\": 77.165734,\n            \"sequence\": 18\n        },\n        \"fare_paise\": 2000,\n        \"status\": \"PENDING\",\n        \"created_at\": \"2026-12-10T04:03:36.347786Z\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Booking Detail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response body is JSON\", function () {",
+                  "  pm.expect(function () { pm.response.json(); }).to.not.throw();",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings/{{booking_reference}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "{{booking_reference}}"
+              ]
+            },
+            "description": "Sends a GET request to {{base_url}}/api/bookings/{{booking_reference}}, where booking_reference is a collection variable. No request body or headers are set; it uses the collection's bearer token auth ({{access_token}})."
+          },
+          "response": [
+            {
+              "name": "Booking Detail",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/{{booking_reference}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{booking_reference}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"reference\": \"2b33b5b5-1ec4-49c5-b9c5-2c238b68fff7\",\n    \"route\": {\n        \"id\": 401,\n        \"source_route_id\": 3376,\n        \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n        \"agency\": \"DTC\",\n        \"is_ac\": true,\n        \"num_of_stops\": 25\n    },\n    \"boarding_stop\": {\n        \"id\": 5418,\n        \"code\": \"VASANT_VIHAR_METRO_STATION\",\n        \"name\": \"Vasant Vihar Metro Station\",\n        \"latitude\": 28.558062,\n        \"longitude\": 77.161134,\n        \"sequence\": 0\n    },\n    \"destination_stop\": {\n        \"id\": 5454,\n        \"code\": \"B3_VASANT_KUNJ_CENTRAL_SCHOOL\",\n        \"name\": \"B3 Vasant Kunj Central School\",\n        \"latitude\": 28.524542,\n        \"longitude\": 77.165734,\n        \"sequence\": 18\n    },\n    \"fare_paise\": 2000,\n    \"status\": \"CONFIRMED\",\n    \"created_at\": \"2026-12-10T04:34:12.346081Z\",\n    \"latest_payment\": {\n        \"payment_reference\": \"pay_kxdF9YAUxescRrWZ\",\n        \"payment_method\": \"upi\",\n        \"amount_paise\": 2000,\n        \"status\": \"SUCCEEDED\",\n        \"created_at\": \"2026-12-10T04:34:30.670562Z\"\n    }\n}"
+            },
+            {
+              "name": "Pending",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/{{booking_reference}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{booking_reference}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"reference\": \"34a5cfda-947b-42d9-94ca-c5f110c7b0f0\",\n    \"route\": {\n        \"id\": 401,\n        \"source_route_id\": 3376,\n        \"name\": \"VASANT VIHAR METRO STATION - ANDHERIA BAGH MORE / CHHATARPUR METRO STATION  UP\",\n        \"agency\": \"DTC\",\n        \"is_ac\": true,\n        \"num_of_stops\": 25\n    },\n    \"boarding_stop\": {\n        \"id\": 5418,\n        \"code\": \"VASANT_VIHAR_METRO_STATION\",\n        \"name\": \"Vasant Vihar Metro Station\",\n        \"latitude\": 28.558062,\n        \"longitude\": 77.161134,\n        \"sequence\": 0\n    },\n    \"destination_stop\": {\n        \"id\": 5454,\n        \"code\": \"B3_VASANT_KUNJ_CENTRAL_SCHOOL\",\n        \"name\": \"B3 Vasant Kunj Central School\",\n        \"latitude\": 28.524542,\n        \"longitude\": 77.165734,\n        \"sequence\": 18\n    },\n    \"fare_paise\": 2000,\n    \"status\": \"PENDING\",\n    \"created_at\": \"2026-12-10T04:03:36.347786Z\",\n    \"latest_payment\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Pay Booking",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "{{booking_reference}}",
+                "pay",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Pay Booking",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{booking_reference}}",
+                    "pay",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"payment_reference\": \"pay_RF4vaoBn0PGv0nqD\",\n    \"payment_method\": \"upi\",\n    \"amount_paise\": 2000,\n    \"status\": \"PENDING\",\n    \"created_at\": \"2026-12-10T04:05:31.448036Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "UPI Payment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/upi/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "{{booking_reference}}",
+                "pay",
+                "upi",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/upi/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{booking_reference}}",
+                    "pay",
+                    "upi",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"payment_reference\": \"pay_RF4vaoBn0PGv0nqD\",\n    \"transaction_id\": \"txn_8XGbJg_Nt6Z6oAoY\",\n    \"payment_method\": \"upi\",\n    \"amount_paise\": 2000,\n    \"status\": \"PENDING\",\n    \"created_at\": \"2026-12-10T04:05:31.448036Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Payment Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/status/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "bookings",
+                "{{booking_reference}}",
+                "pay",
+                "status",
+                ""
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Failed",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{booking_reference}}",
+                    "pay",
+                    "status",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"booking_status\": \"FAILED\",\n    \"payment\": {\n        \"payment_reference\": \"pay_RF4vaoBn0PGv0nqD\",\n        \"transaction_id\": \"txn_8XGbJg_Nt6Z6oAoY\",\n        \"payment_method\": \"upi\",\n        \"amount_paise\": 2000,\n        \"status\": \"FAILED\",\n        \"created_at\": \"2026-12-10T04:05:31.448036Z\"\n    }\n}"
+            },
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/bookings/{{booking_reference}}/pay/status/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "bookings",
+                    "{{booking_reference}}",
+                    "pay",
+                    "status",
+                    ""
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": null,
+              "cookie": [],
+              "body": "{\n    \"booking_status\": \"CONFIRMED\",\n    \"payment\": {\n        \"payment_reference\": \"pay_kxdF9YAUxescRrWZ\",\n        \"transaction_id\": \"txn_i5U5PtcDbUFIV_F2\",\n        \"payment_method\": \"upi\",\n        \"amount_paise\": 2000,\n        \"status\": \"SUCCEEDED\",\n        \"created_at\": \"2026-12-10T04:34:30.670562Z\"\n    }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "value": ""
+    },
+    {
+      "key": "route_id",
+      "value": "1"
+    },
+    {
+      "key": "boarding_stop_id",
+      "value": "1"
+    },
+    {
+      "key": "destination_stop_id",
+      "value": "2"
+    },
+    {
+      "key": "booking_reference",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_19t3",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0qr3",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0bxz",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0it3",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_10hz",
+      "secret": true
+    }
+  ]
+}
